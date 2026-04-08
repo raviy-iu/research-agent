@@ -22,6 +22,7 @@
 # Production config mounted read-only from ./dockerfiles/qdrant/production.yaml
 
 services:
+  # Research article knowledge graph (kg/ module)
   neo4j:
     image: neo4j:5.26-community
     container_name: research-agent-neo4j
@@ -33,6 +34,32 @@ services:
       - neo4j_logs:/logs
     environment:
       - NEO4J_AUTH=${NEO4J_USER:-neo4j}/${NEO4J_PASSWORD:-password123}
+      - NEO4J_server_memory_heap_initial__size=512m
+      - NEO4J_server_memory_heap_max__size=1G
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Kiln FMEA knowledge graph (kiln_knowledge_graph/ module)
+  neo4j-kiln:
+    image: neo4j:5.26-community
+    container_name: research-agent-neo4j-kiln
+    ports:
+      - "${KILN_NEO4J_HTTP_PORT:-7475}:7474"   # HTTP browser
+      - "${KILN_NEO4J_BOLT_PORT:-7688}:7687"   # Bolt
+    volumes:
+      - neo4j_kiln_data:/data
+      - neo4j_kiln_logs:/logs
+    environment:
+      - NEO4J_AUTH=${KILN_NEO4J_USER:-neo4j}/${KILN_NEO4J_PASSWORD:-password123}
       - NEO4J_server_memory_heap_initial__size=512m
       - NEO4J_server_memory_heap_max__size=1G
     deploy:
@@ -76,4 +103,8 @@ volumes:
   neo4j_data:
     driver: local
   neo4j_logs:
+    driver: local
+  neo4j_kiln_data:
+    driver: local
+  neo4j_kiln_logs:
     driver: local

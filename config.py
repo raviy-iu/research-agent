@@ -39,13 +39,23 @@ class Settings(BaseSettings):
     results_per_source: int = Field(default=25, ge=1, le=100)
     output_dir: Path = Field(default=Path("outputs"))
 
-    # ── Neo4j (local install) ──────────────────────────────────────────────
+    # ── Neo4j – research article graph (kg/ module) ────────────────────────
     neo4j_uri: str = Field(
         default="bolt://localhost:7687",
         description="Neo4j Bolt URI",
     )
     neo4j_user: str = Field(default="neo4j", description="Neo4j username")
     neo4j_password: str = Field(default="password", description="Neo4j password")
+
+    # ── Neo4j – kiln FMEA graph (kiln_knowledge_graph/ module) ───────────
+    kiln_neo4j_uri: str = Field(
+        default="bolt://localhost:7688",
+        description="Neo4j Bolt URI for kiln FMEA graph",
+    )
+    kiln_neo4j_user: str = Field(default="neo4j", description="Kiln Neo4j username")
+    kiln_neo4j_password: str = Field(
+        default="password123", description="Kiln Neo4j password"
+    )
 
     # ── Qdrant (Docker: docker compose up -d qdrant) ───────────────────────
     qdrant_host: str = Field(default="localhost", description="Qdrant host")
