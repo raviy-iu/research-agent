@@ -1,0 +1,5775 @@
+﻿[
+  
+  {
+    "id": 1,
+    "name": "Preheater Fan Speed Fluctuation",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "PREHEATER_FAN1_SPEED",
+            "op": "<",
+            "value": 600,
+            "duration_s": 0,
+            "units": "rpm"
+          },
+          {
+            "param": "KILN_FEED_RATE",
+            "op": ">",
+            "value": 250,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 2,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Preheater Fan Speed Fluctuation",
+    "recommendation": "Preheater Fan issue, VFD fault"
+  },
+  {
+    "id": 2,
+    "name": "Preheater Fan Bearing Temperature High",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "PREHEATER_FAN1_SPEED",
+            "op": ">",
+            "value": 600,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PHFANFAN_BEARING_TEMP_DE",
+            "op": ">",
+            "value": 50,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "PHFAN_FAN_BEARING_TEMP_NDE",
+            "op": ">",
+            "value": 70,
+            "duration_s": 60,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Fan inefficiency, overload, bearing damage, excess/ lack of lubrication",
+    "recommendation": "Reduce load, Inspect fan bearings, Check coupling, check bearing lubrication"
+  },
+  {
+    "id": 3,
+    "name": "Preheater Fan Motor Bearing Temperature High",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "PREHEATER_FAN1_SPEED",
+            "op": ">",
+            "value": 600,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PHFAN_MOTOR_BEARING_TEMP_DE",
+            "op": ">",
+            "value": 50,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "PHFAN_MOTOR_BEARING_TEMP_NDE",
+            "op": ">",
+            "value": 70,
+            "duration_s": 60,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Fan inefficiency, overload, bearing damage, excess/ lack of lubrication",
+    "recommendation": "Reduce load, Inspect fan bearings, Check coupling, check bearing lubrication"
+  },
+  {
+    "id": 4,
+    "name": "Preheater Fan Winding Temperature High",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "PREHEATER_FAN1_SPEED",
+            "op": ">",
+            "value": 600,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PHFAN_WINDINGTEMP_2",
+            "op": ">",
+            "value": 75,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "PHFAN_WINDINGTEMP_3",
+            "op": ">",
+            "value": 75,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "PHFAN_WINDINGTEMP_4",
+            "op": ">",
+            "value": 75,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "PHFAN_WINDINGTEMP_5",
+            "op": ">",
+            "value": 75,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "PHFAN_WINDINGTEMP_6",
+            "op": ">",
+            "value": 75,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "PHFAN_WINDINGTEMP_7",
+            "op": ">",
+            "value": 77,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "PHFAN_WINDINGTEMP_9",
+            "op": ">",
+            "value": 77,
+            "duration_s": 60,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Fan inefficiency, overload, bearing issue, winding heating",
+    "recommendation": "Reduce load, Inspect fan bearings, Check coupling, check cooling water temperature, check for any mechanical/ electrical overloads"
+  },
+  {
+    "id": 5,
+    "name": "Preheater fan high vibrations",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "PREHEATER_FAN1_SPEED",
+            "op": ">",
+            "value": 600,
+            "duration_s": 60,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PHFAN_VIBRATION_DEVERTICAL",
+            "op": ">",
+            "value": 3,
+            "duration_s": 60,
+            "units": "mm/s"
+          },
+          {
+            "param": "PHFAN_VIBRATION_NDE_VERTICAL",
+            "op": ">",
+            "value": 3,
+            "duration_s": 60,
+            "units": "mm/s"
+          },
+          {
+            "param": "PHFAN_VIBRATION_DE_HORIZONTAL",
+            "op": ">",
+            "value": 3,
+            "duration_s": 60,
+            "units": "mm/s"
+          },
+          {
+            "param": "PHFAN_VIBRATION_NDE_HORZONTAL",
+            "op": ">",
+            "value": 3,
+            "duration_s": 60,
+            "units": "mm/s"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Imbalance, bearing wear",
+    "recommendation": "Inspect bearings, Balance fan, misalignment, Check coupling, Schedule preventive maintenance"
+  },
+  {
+    "id": 6,
+    "name": "Precalciner pressure abnormal conditions",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 450,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 0,
+            "units": "rpm"
+          },
+          {
+            "param": "PREHEATER_FAN1_SPEED",
+            "op": "<",
+            "value": 600,
+            "duration_s": 120,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "CALCINER_INLET_PRESSURE_PT1",
+            "op": ">",
+            "value": -70,
+            "duration_s": 120,
+            "units": "mmWC"
+          },
+          {
+            "param": "CALCINER_OUTLET_PRESSURE_PT2",
+            "op": ">",
+            "value": -80,
+            "duration_s": 120,
+            "units": "mmWC"
+          },
+          {
+            "param": "CALCINER_OUTLET_PRESSURE_PT3",
+            "op": ">",
+            "value": -85,
+            "duration_s": 120,
+            "units": "mmWC"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "No proper hot gas circulation through calciner. Impacting residence time",
+    "recommendation": "Check preheater fan status, speed and Inspect Calciner duct, false air ingress"
+  },
+  {
+    "id": 7,
+    "name": "Precalciner pressure abnormal conditions (range)",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": "between",
+            "value": {
+            "low": 250,
+            "high":450
+            },
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": "between",
+            "value":{
+            "low": 2,
+            "high":4
+            },
+            "duration_s": 0,
+            "units": "rpm"
+          },
+          {
+            "param": "PREHEATER_FAN1_SPEED",
+            "op": "<",
+            "value": 600,
+            "duration_s": 120,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "CALCINER_INLET_PRESSURE_PT1",
+            "op": ">",
+            "value": -40,
+            "duration_s": 120,
+            "units": "mmWC"
+          },
+          {
+            "param": "CALCINER_OUTLET_PRESSURE_PT2",
+            "op": ">",
+            "value": -30,
+            "duration_s": 120,
+            "units": "mmWC"
+          },
+          {
+            "param": "CALCINER_OUTLET_PRESSURE_PT3",
+            "op": ">",
+            "value": -25,
+            "duration_s": 120,
+            "units": "mmWC"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "No proper hot gas circulation through calciner. Impacting residence time",
+    "recommendation": "Check preheater fan status, speed and Inspect Calciner duct, false air ingress"
+  },
+  
+  {
+    "id": 8,
+    "name": "Precalciner fuel supply malfunctioning",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 250,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 1,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "FUEL_FIRING_RATE_IN_CALCINER",
+            "op": "<",
+            "value": 20,
+            "duration_s": 120,
+            "units": "TPH"
+          },
+          {
+            "param": "PC_COAL_CONVEYING_BLOWER1_CURRENT",
+            "op": ">",
+            "value": 210,
+            "duration_s": 120,
+            "units": "amp"
+          },
+          {
+            "param": "PC_COAL_CONVEYING_BLOWER2_CURRENT",
+            "op": ">",
+            "value": 220,
+            "duration_s": 120,
+            "units": "amp"
+          },
+          {
+            "param": "PC_COAL_CONVEYING_BLOWER1_SPEED",
+            "op": "between",
+            "value": {"low": 10,"high":1000},
+            "duration_s": 120,
+            "units": "rpm"
+          },
+          {
+            "param": "PC_COAL_CONVEYING_BLOWER2_SPEED",
+            "op": "between",
+            "value": {"low": 10,"high":1000},
+            "duration_s": 120,
+            "units": "rpm"
+          },
+          {
+            "param": "PC_ROTARY_VALUE_FEEDER_CURRENT",
+            "op": ">",
+            "value": 2,
+            "duration_s": 120,
+            "units": "amp"
+          },
+          {
+            "param": "PC_ROTARY_VALUE_FEEDER_SPEED",
+            "op": "<",
+            "value": 400,
+            "duration_s": 120,
+            "units": "rpm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Fuel feed inconsistency",
+    "recommendation": "Troubleshoot rotary feeder and coal conveying blower, monitor firing rate in calciner, Check moisture content in coal"
+  },
+  {
+    "id": 9,
+    "name": "Inefficient calcination in precalciner",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 450,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+            "op": "<",
+            "value": 800,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+            "op": "<",
+            "value": 800,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": "<",
+            "value": 750,
+            "duration_s": 60,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Under-calcination due to low temperature, poor heat transfer and residence time, air-fuel imbalance.",
+    "recommendation": "Inspect preheater fan speed, Monitor Kiln tertiary temperature, Kiln and precalciner fuel firing rate"
+  },
+  {
+    "id": 10,
+    "name": "Inefficient calcination in precalciner (less fuel firing)",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 450,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "FUEL_FIRING_RATE_IN_CALCINER",
+            "op": "between",
+            "value": {"low": 16,"high":22},
+            "duration_s": 60,
+            "units": "TPH"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "less fuel firing",
+    "recommendation": "Check for fuel flowability in firing line, clean firing line"
+  },
+  {
+    "id": 11,
+    "name": "Inefficient calcination in precalciner (less fuel firing, range)",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": "between",
+            "value": {"low": 250,"high": 450},
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": "between",
+            "value": {"low": 2,"high": 4},
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "FUEL_FIRING_RATE_IN_CALCINER",
+            "op": "<",
+            "value": 16,
+            "duration_s": 0,
+            "units": "TPH"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "less fuel firing",
+    "recommendation": "Check for fuel flowability in firing line, clean firing line"
+  },
+  {
+    "id": 12,
+    "name": "Inefficient calcination in precalciner (over burning)",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+            "op": ">",
+            "value": 1000,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+            "op": ">",
+            "value": 1000,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "FUEL_FIRING_RATE_IN_CALCINER",
+            "op": ">",
+            "value": 40,
+            "duration_s": 60,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": ">",
+            "value": 1150,
+            "duration_s": 60,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Over burning",
+    "recommendation": "Reduce fuel"
+  },
+  {
+    "id": 13,
+    "name": "Kiln feed diverted",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_STATUS",
+            "op": "<",
+            "value": 5,
+            "duration_s": 0,
+            "units": ""
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 0,
+            "units": "rpm"
+          },
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 450,
+            "duration_s": 0,
+            "units": "TPH"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Kiln feeding stopped",
+    "recommendation": "Kiln feed diverted"
+  },
+  {
+    "id": 14,
+    "name": "Kiln over filling",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FILLING",
+            "op": ">",
+            "value": 18,
+            "duration_s": 0,
+            "units": "%"
+          },
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 450,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Kiln filling is high",
+    "recommendation": "Reduce Kiln feed, increase kiln RPM"
+  },
+  {
+    "id": 15,
+    "name": "Kiln Main drive overload",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 450,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_CURRENT",
+            "op": ">",
+            "value": 65,
+            "duration_s": 120,
+            "units": "amp"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_KW",
+            "op": ">",
+            "value": 650,
+            "duration_s": 120,
+            "units": "kw"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "High feed rate, Material accumulation",
+    "recommendation": "Stabilize the feed, Plan schedule maintenance to remove deposits"
+  },
+  
+  {
+    "id": 16,
+    "name": "Kiln Gear box high vibrations",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 0.5,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_GB_BRG_VIB_DE_X",
+            "op": ">",
+            "value": 4,
+            "duration_s": 60,
+            "units": "mm/s"
+          },
+          {
+            "param": "KILN_GB_BRG_VIB_DE_Y",
+            "op": ">",
+            "value": 4,
+            "duration_s": 60,
+            "units": "mm/s"
+          },
+          {
+            "param": "KILN_GB_BRG_VIB_NDE_X",
+            "op": ">",
+            "value": 4,
+            "duration_s": 60,
+            "units": "mm/s"
+          },
+          {
+            "param": "KILN_GB_BRG_VIB_NDE_Y",
+            "op": ">",
+            "value": 4,
+            "duration_s": 60,
+            "units": "mm/s"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Miss-alignment, lose bolts",
+    "recommendation": "Inspect bearing defects, misalignment, inspect rotating parts"
+  },
+  {
+    "id": 17,
+    "name": "Kiln Gear box Lubrication system malfunctioning",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 0.5,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_GB_LUBE_OIL_FLOW",
+            "op": "<",
+            "value": 110,
+            "duration_s": 60,
+            "units": "lpm"
+          },
+          {
+            "param": "KILN_GB_LUB_PUMP_DISCHARGE_OIL_PRESSURE",
+            "op": "<",
+            "value": 4,
+            "duration_s": 60,
+            "units": "bar"
+          },
+          {
+            "param": "GB_LUB_OIL_TEMP",
+            "op": ">",
+            "value": 50,
+            "duration_s": 60,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Gear bearing will be heated up, starts the bearing wear.",
+    "recommendation": "Check oil quality, pump cavitation, make-up lube oil"
+  },
+  {
+    "id": 18,
+    "name": "Kiln roller bearing temperature high",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 0.5,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_ROLLER_BEARING_1_TEMP_1",
+            "op": ">",
+            "value": 45,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_1_TEMP_2",
+            "op": ">",
+            "value": 45,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_1_TEMP_3",
+            "op": ">",
+            "value": 45,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_1_TEMP_4",
+            "op": ">",
+            "value": 45,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_2_TEMP_5",
+            "op": ">",
+            "value": 50,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_2_TEMP_6",
+            "op": ">",
+            "value": 55,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_2_TEMP_7",
+            "op": ">",
+            "value": 55,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_2_TEMP_8",
+            "op": ">",
+            "value": 50,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_3_TEMP_9",
+            "op": ">",
+            "value": 55,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_3_TEMP_A",
+            "op": ">",
+            "value": 60,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_3_TEMP_B",
+            "op": ">",
+            "value": 60,
+            "duration_s": 60,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_ROLLER_BEARING_3_TEMP_C",
+            "op": ">",
+            "value": 55,
+            "duration_s": 60,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Roller bearing issue, Lubrication oil issue or Oil leakage, Circulating water system issue",
+    "recommendation": "Inspect bearing defects, misalignment, inspect rotating parts, check and replace lubrication oil, check for circulating water flow"
+  },
+  {
+    "id": 19,
+    "name": "Kiln Firing System Malfunction Or Kiln Burner/flame malformation (too long/short, impingement)",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "JET_AIR_BLOWER_2_SPEED",
+            "op": "<",
+            "value": 800,
+            "duration_s": 120,
+            "units": "rpm"
+          },
+          {
+            "param": "KILN_COAL_CONVEYING_BLOWER1_SPEED",
+            "op": "between",
+            "value": {"low": 10,"high": 1000},
+            "duration_s": 120,
+            "units": "rpm"
+          },
+          {
+            "param": "KILN_COAL_CONVEYING_BLOWER2_SPEED",
+            "op": "between",
+            "value": {"low": 10,"high": 1000},
+            "duration_s": 120,
+            "units": "rpm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Undesired temperature profile near the flame and end of the kiln",
+    "recommendation": "Adjust the jet air blower speed according to the kiln temp, plan safe inspection to check the qulity of shell lining / refractory bricks"
+  },
+  {
+    "id": 20,
+    "name": "Kiln Firing Rate Fluctuation",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 450,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "FUEL_FIRING_RATE_IN_KILN",
+            "op": "between",
+            "value": {"low": 12,"high": 16},
+            "duration_s": 300,
+            "units": "TPH"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Kiln firing rate fluctuation",
+    "recommendation": "Check for fuel flowability in firing line, clean firing line"
+  },
+  {
+    "id": 21,
+    "name": "Kiln Firing Rate Fluctuation (low)",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": "between",
+            "value": {"low": 250,"high": 450},
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": "between",
+            "value": {"low": 2,"high": 4},
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "FUEL_FIRING_RATE_IN_KILN",
+            "op": "<",
+            "value": 12,
+            "duration_s": 300,
+            "units": "TPH"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Kiln firing rate fluctuation",
+    "recommendation": "Check for fuel flowability in firing line, clean firing line"
+  },
+  {
+    "id": 22,
+    "name": "Secondary air and Tertiary air temperature profile disturbance",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE"
+,
+            "op": ">",
+            "value": 450,
+            "duration_s": 0,
+            "units": "TPH"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 0,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_SECONDARY_TEMP",
+            "op": "<",
+            "value": 1000,
+            "duration_s": 180,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": "<",
+            "value": 900,
+            "duration_s": 180,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Coal quality, Incomplete combustion, air-fuel imbalance",
+    "recommendation": "Adjust fuel flow rate to kiln main burner and jet blower speed."
+  },
+  
+  
+  {"id": 23,
+    "name": "Preheater Exit temperature high_1",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PH_OUTLET_1_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "PH_OUTLET_2_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_INLET_PRESSURE",
+            "op": "between",
+            "value": [-60, -40],
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_FEED_RATE",
+            "op": "<",
+            "value": 450,
+            "duration_s": 300,
+            "units": "TPH"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Low or uneven raw meal flow",
+    "recommendation": "Adjust kiln feed"
+  },
+  {"id": 24,
+    "name": "Preheater Exit temperature high_2",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PH_OUTLET_1_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "PH_OUTLET_2_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_INLET_PRESSURE",
+            "op": "between",
+            "value": [-60, -40],
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "TOTAL_FUEL_IN_PERCENT",
+            "op": ">",
+            "value": 14,
+            "duration_s": 300,
+            "units": "%"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Poor calcination efficiency  (excess fuel is being fired)",
+    "recommendation": "Reduce kiln fuel as per available margin"
+  },
+  {"id": 25,
+    "name": "Preheater Exit temperature high_3",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PH_OUTLET_1_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "PH_OUTLET_2_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+            {
+            "param": "PH1_O_L_ANALYSER_O2_CONTENT",
+            "op": "between",
+            "value": {"low": 4, "high": 7},
+            "duration_s": 300,
+            "units": "%"
+          },
+          {
+            "param": "PH2_O_L_ANALYSER_O2_CONTENT",
+            "op": "between",
+            "value": {"low": 4, "high": 7},
+            "duration_s": 300,
+            "units": "%"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_INLET_PRESSURE",
+            "op": "<",
+            "value":-60,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Excess air (fan / draft mismanagement)",
+    "recommendation": "Adjust ID fan speed"
+  },
+  {"id": 26,
+    "name": "Preheater Exit temperature high_4",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PH_OUTLET_1_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "PH_OUTLET_2_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PH1_O_L_ANALYSER_O2_CONTENT",
+            "op": "between",
+            "value": {"low": 3, "high": 5},
+            "duration_s": 300,
+            "units": "%"
+          },
+          {
+            "param": "PH2_O_L_ANALYSER_O2_CONTENT",
+            "op": "between",
+            "value": {"low": 3, "high": 5},
+            "duration_s": 300,
+            "units": "%"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_INLET_PRESSURE",
+            "op": "between",
+            "value": [-60, -40],
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Excessive false air ingress",
+    "recommendation": "Inspect and arrest leakages"
+  },
+  {"id": 27,
+    "name": "Preheater Exit temperature high_5",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "PH_OUTLET_1_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "PH_OUTLET_2_GAS_TEMP",
+            "op": ">",
+            "value": 300,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+            "op": "<",
+            "value": 850,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "STRING_1_CYCLONE_1_2_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_1_CYCLONE_2_3_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_1_CYCLONE_3_4_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_1_CYCLONE_4_5_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_1_CYCLONE_5_6_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_2_CYCLONE_1_2_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_2_CYCLONE_2_3_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_2_CYCLONE_3_4_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_2_CYCLONE_4_5_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "STRING_2_CYCLONE_5_6_DP_DROP_HIGH",
+            "op": ">",
+            "value": 50,
+            "duration_s": 300,
+            "units": "mmwc"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_INLET_PRESSURE",
+            "op": "between",
+            "value": [-60, -40],
+            "duration_s": 300,
+            "units": "mmwc"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Poor cyclone heat exchange efficiency",
+    "recommendation": "Clean cyclone build-up"
+  },
+  {
+    "id": 28,
+    "name": "String 1 Cyclone twin & 2nd heat transfer not proper_SCML_KILN",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "STRING_1_LEFT_TWIN_CYCLONE_MAT_DT_LOW",
+            "op": "<",
+            "value": 80,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "STRING_1_RIGHT_TWIN_CYCLONE_MAT_DT_LOW",
+            "op": "<",
+            "value": 80,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "STRING_1_TWIN_CYCLONE_EXAUST_DT_LOW",
+            "op": "<",
+            "value": 120,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "String 1 Cyclone twin & 2nd cyclone heat exchange is not proper, prabable cyclone/ preheater duct  material build-up.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 1 Cyclone twin & 2nd cyclone.\nInspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 29,
+    "name": "String 2 Cyclone twin & 2nd heat transfer not proper_SCML_KILN",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "STRING_2_LEFT_TWIN_CYCLONE_MAT_DT_LOW",
+            "op": "<",
+            "value": 80,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "STRING_2_RIGHT_TWIN_CYCLONE_MAT_DT_LOW",
+            "op": "<",
+            "value": 80,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "STRING_2_TWIN_CYCLONE_EXAUST_DT_LOW",
+            "op": "<",
+            "value": 120,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "String 2 Cyclone twin & 2nd cyclone heat exchange is not proper, prabable cyclone/ preheater duct  material build-up.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 2 Cyclone twin & 2nd cyclone.\nInspect preheater ducts for deposits (use endoscope or thermal profile data)."
+
+  },
+  {
+    "id": 30,
+    "name": "String 1 Cyclone 1 & 2 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_1_2_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_1_CYCLONE_1_2_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_1_2_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C" 
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_1_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_2_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_1_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_1_2_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_1_CYCLONE_1_2_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_1_2_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_1_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_2_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "diagnostics": "String 1 Cyclone 1 & 2 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 1 Cyclone 1 & 2.Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 31,
+    "name": "String 1 Cyclone 2 & 3 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_2_3_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_1_CYCLONE_2_3_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_2_3_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_2_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_3_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_2_3_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_1_CYCLONE_2_3_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_2_3_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_2_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_3_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "diagnostics": "String 1 Cyclone 2 & 3 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 1 Cyclone 2 & 3.Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+    
+  },
+  {
+    "id": 32,
+    "name": "String 1 Cyclone 3 & 4 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_3_4_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_1_CYCLONE_3_4_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_3_4_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_3_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_4_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_3_4_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_1_CYCLONE_3_4_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_3_4_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_3_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_4_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "diagnostics": "String 1 Cyclone 3 & 4 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 1 Cyclone 3 & 4.Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 33,
+    "name": "String 1 Cyclone 4 & 5 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_4_5_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_1_CYCLONE_4_5_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_4_5_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_4_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_5_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_4_5_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_1_CYCLONE_4_5_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_4_5_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_4_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_5_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "diagnostics": "String 1 Cyclone 4 & 5 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 1 Cyclone 4 & 5.Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 34,
+    "name": "String 1 Cyclone 5 & 6 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_5_6_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_1_CYCLONE_5_6_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_5_6_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_5_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_6_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_1_CYCLONE_5_6_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_1_CYCLONE_5_6_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_CYCLONE_5_6_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_5_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_6_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]   
+     },
+    "diagnostics": "String 1 Cyclone 5 & 6 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 1 Cyclone 5 & 6.Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 35,
+    "name": "String 2 Cyclone 1 & 2 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_1_2_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_2_CYCLONE_1_2_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_1_2_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_1_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_2_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_1_2_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_2_CYCLONE_1_2_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_1_2_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_1_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_2_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]   
+     },
+    "diagnostics": "String 2 Cyclone 1 & 2 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 2 Cyclone 1 & 2. Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 36,
+    "name": "String 2 Cyclone 2 & 3 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_2_3_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_2_CYCLONE_2_3_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_2_3_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_2_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_3_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_2_3_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_2_CYCLONE_2_3_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_2_3_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_2_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_3_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]   
+     },
+    "diagnostics": "String 2 Cyclone 2 & 3 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 2 Cyclone 2 & 3. Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+     "id": 37,
+    "name": "String 2 Cyclone 3 & 4 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_3_4_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_2_CYCLONE_3_4_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_3_4_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_3_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_4_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_3_4_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_2_CYCLONE_3_4_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_3_4_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_3_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_4_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]   
+     },
+    "diagnostics": "String 2 Cyclone 3 & 4 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 2 Cyclone 3 & 4. Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 38,
+    "name": "String 2 Cyclone 4 & 5 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_4_5_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_2_CYCLONE_4_5_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_4_5_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_4_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_5_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]  
+  },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_4_5_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_2_CYCLONE_4_5_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_4_5_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_4_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_5_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]   
+     },
+    "diagnostics": "String 2 Cyclone 4 & 5 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 2 Cyclone 4 & 5. Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 39,
+    "name": "String 2 Cyclone 5 & 6 Material Build-up/ Heat Transfer not proper",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_5_6_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+                "param": "STRING_2_CYCLONE_5_6_MATERIAL_DT_LOW",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_5_6_GAS_DT_LOW",
+                "op": "<",
+                "value": 120,
+                "duration_s": 300,
+                "units": "°C"
+
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_5_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_6_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "PH_OUTLET_2_GAS_TEMP",
+          "op": ">",
+          "value": 300,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "STRING_2_CYCLONE_5_6_DP_DROP_HIGH",
+              "op": ">",
+              "value": 50,
+              "duration_s": 300,
+              "units": "mmwc"
+            },
+            {
+              "param": "STRING_2_CYCLONE_5_6_MATERIAL_DT_LOW",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_2_CYCLONE_5_6_GAS_DT_LOW",
+              "op": "<",
+              "value": 120,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_5_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "STRING_1_2_CYCLONE_6_OUTLET_GAS_DT",
+              "op": "abs_gt",
+              "value": 50,
+              "duration_s": 300,
+              "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "String 2 Cyclone 5 & 6 pressure-drop increase,  heat transfer not proper and high PH exit gas temperature indicates cyclone/ preheater duct  material build-up reducing heat exchange.",
+    "recommendation": "Schedule online cleaning/ sootblowing for String 2 Cyclone 5 & 6. Inspect preheater ducts for deposits (use endoscope or thermal profile data)."
+  },
+  {
+    "id": 40,
+    "name": "Calciner CO high & O2 low",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "<",
+              "value": 1,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+                "param": "KILN_TERTIARY_TEMP",
+                "op": "<",
+                "value": 900,
+                "duration_s": 300,
+                "units": "°C"
+            }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "<",
+              "value": 1,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Incomplete combustion due to air deficiency",
+    "recommendation": " Increase Preheater ID fan speed to improve tertiary air volume."
+  },
+
+  {
+    "id": 41,
+    "name": "Calciner CO high & O2 normal",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+                "param": "KILN_TERTIARY_TEMP",
+                "op": "<",
+                "value": 900,
+                "duration_s": 300,
+                "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Incomplete combustion (adequate air quantity  but fuel is not burning completely.",
+    "recommendation": "Improve air-fuel mixing, Increase tertiary air temperature, Hold Preheater ID fan speed." 
+  },
+  {
+    "id": 42,
+    "name": "Calciner CO high, Kiln CO & O2 high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": ">",
+                "value": 2,
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+                "param": "KILN_TERTIARY_TEMP",
+                "op": "<",
+                "value": 900,
+                "duration_s": 300,
+                "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": ">",
+                "value": 2,
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Poor air-fuel mixing due to short residence time (PH ID fan over-pulling)",
+    "recommendation": "Reduce ID fan speed to improve air-fuel mixing, Increase tertiary air temperature for complete combution in calciner, Stablize fuel firing"
+  },
+  {
+    "id": 43,
+    "name": "Calciner CO & O2 high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": ">",
+              "value": 2,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+                "param": "KILN_TERTIARY_TEMP",
+                "op": "<",
+                "value": 900,
+                "duration_s": 300,
+                "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": ">",
+              "value": 2,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Poor air-fuel mixing due to short residence time (PH ID fan over-pulling).",
+    "recommendation": "Reduce Preheater ID fan speed to improve air-fuel mixing, Increase tertiary air temperature" 
+  },
+
+  {
+    "id": 44,
+    "name": "Calciner CO high, Kiln CO high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": "between",
+                "value":[1, 2],
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+          "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 900,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+                "param": "KILN_TERTIARY_TEMP",
+                "op": "<",
+                "value": 900,
+                "duration_s": 300,
+                "units": "°C"
+            }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": "between",
+                "value":[1, 2],
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Severe combustion failure at calciner due to insufficient effective air + short residence time, CO migrating into kiln",
+    "recommendation": "Hold PH fan speed to improve mixing & TA penetration, Reduce calciner fuel if condition remains same"
+  },
+  {
+     "id": 45,
+    "name": "Kiln CO high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": "between",
+                "value":[1, 2],
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "AND",
+      "checks": [
+        {
+          "param": "KILN_INLET_TEMP",
+          "op": "<",
+          "value": 950,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": "between",
+                "value":[1, 2],
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Fuel cracking at kiln inlet due to poor local mixing, Inlet zone temperature imbalance.",
+    "recommendation": "Avoid preheater fan increase, Review fuel volatiles, Improve kiln air-fuel mixing."
+  },
+    {
+     "id": 46,
+    "name": "Kiln CO high & O2 low",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": "<",
+                "value": 1,
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "AND",
+      "checks": [
+        {
+          "param": "KILN_INLET_TEMP",
+          "op": "<",
+          "value": 950,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": "<",
+                "value": 1,
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Strong reducing atmosphere at kiln inlet due to insufficient air.",
+    "recommendation": "Hold PH fan speed (do not increase), Increase effective air at inlet by slightly opening kiln inlet air / seal air)."
+  },
+  {
+     "id": 47,
+    "name": "Kiln CO high & O2 high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": ">",
+                "value": 2,
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "AND",
+      "checks": [
+        {
+          "param": "KILN_INLET_TEMP",
+          "op": "<",
+          "value": 950,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "KILN_I_L_ANALY_CO_CONTENT",
+              "op": ">",
+              "value": 500,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+                "param": "KILN_I_L_ANALY_O2_CONTENT",
+                "op": ">",
+                "value": 2,
+                "duration_s": 300,
+                "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "False air ingress near kiln inlet.False air dilution (Air bypass + poor mixing)",
+    "recommendation": "Inspect kiln inlet false air points, Reduce unnecessary PH fan over-pull."
+
+  },
+
+  {
+     "id": 48,
+    "name": "Under grate Pressure & clinker bed high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "KILN_SECONDARY_TEMP",
+              "op": "<",
+              "value": 1150,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "KILN_TERTIARY_TEMP",
+                "op": "<",
+                "value": 900,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CLINKER_TEMP",
+              "op": ">",
+              "value": 150,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "CLINKER_BED_HEIGHT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "mm"}
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "AND",
+      "checks": [
+        {
+          "param": "COOLER_UNDER_GRATE_PRESSURE",
+          "op": ">",
+          "value": 450,
+          "duration_s": 300,
+          "units": "mmHg"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "CLINKER_TEMP",
+              "op": ">",
+              "value": 150,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+              "param": "CLINKER_BED_HEIGHT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "mm"}
+
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "KILN_SECONDARY_TEMP",
+              "op": "<",
+              "value": 1150,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "KILN_TERTIARY_TEMP",
+                "op": "<",
+                "value": 900,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Poor heat recovery due to thick clinker bed",
+    "recommendation": "Increase grate speed to reduce clinker bed depth."
+  },
+  {
+    "id": 49,
+    "name": "Under grate Pressure high",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_SECONDARY_TEMP",
+            "op": "<",
+            "value": 1150,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": "<",
+            "value": 900,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "CLINKER_TEMP",
+            "op": ">",
+            "value": 150,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "COOLER_UNDER_GRATE_PRESSURE",
+            "op": ">",
+            "value": 450,
+            "duration_s": 300,
+            "units": "mmHg"
+          },
+          {
+            "param": "CLINKER_BED_HEIGHT",
+            "op": "<",
+            "value": 650,
+            "duration_s": 300,
+            "units": "mm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Poor heat recovery due to blocked cooler grates",
+    "recommendation": "Increase cooler grate speed temporarily,Clean/ repair blocked grates"
+  },
+  {
+    "id": 50,
+    "name": "Cooling air flow low",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_SECONDARY_TEMP",
+            "op": "<",
+            "value": 1150,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": "<",
+            "value": 900,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "CLINKER_TEMP",
+            "op": ">",
+            "value": 150,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "TOTAL_COOLING_AIR_FLOW",
+            "op": "<",
+            "value": 1.5,
+            "duration_s": 300,
+            "units": "nm3/kg"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Poor heat recovery/ cooling due to low  cooling air volume",
+    "recommendation": "Increase cooling air volume by increasing cooler fans speed"
+  },
+  {
+    "id": 51,
+    "name": "Cooling air flow high",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_SECONDARY_TEMP",
+            "op": "<",
+            "value": 1150,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": "<",
+            "value": 900,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "TOTAL_COOLING_AIR_FLOW",
+            "op": ">",
+            "value": 2.2,
+            "duration_s": 300,
+            "units": "nm3/kg"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Poor heat recovery/ cooling due to excess cooling air volume",
+    "recommendation": "Reduce cooling air volume"
+  },
+  {
+    "id": 52,
+    "name": "Cooler vent temp & Cooling air flow high",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_SECONDARY_TEMP",
+            "op": "<",
+            "value": 1150,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": "<",
+            "value": 900,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "TOTAL_COOLING_AIR_FLOW",
+            "op": ">",
+            "value": 2.2,
+            "duration_s": 300,
+            "units": "nm3/kg"
+          },
+          {
+            "param": "ESP_INLET_TEMP",
+            "op": ">",
+            "value": 150,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Heat short-circuit to vent due to excess cooling air volume",
+    "recommendation": "Reduce cooling air volume"
+  },
+  {
+    "id": 53,
+    "name": "Cooler vent temp high",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_SECONDARY_TEMP",
+            "op": "<",
+            "value": 1150,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": "<",
+            "value": 900,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "ESP_INLET_TEMP",
+            "op": ">",
+            "value": 150,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Heat short-circuit to vent",
+    "recommendation": "Close vent damper gradually, Improve bed formation"
+  },
+  {
+    "id": 54,
+    "name": "TA & SA temp low, Clinker temp high",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      },
+      {
+        "logic": "OR",
+        "checks": [
+          {
+            "param": "KILN_SECONDARY_TEMP",
+            "op": "<",
+            "value": 1150,
+            "duration_s": 300,
+            "units": "°C"
+          },
+          {
+            "param": "KILN_TERTIARY_TEMP",
+            "op": "<",
+            "value": 900,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      },
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "CLINKER_TEMP",
+            "op": ">",
+            "value": 150,
+            "duration_s": 300,
+            "units": "°C"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Poor heat recovery/ cooling due to low cooler efficiency",
+    "recommendation": "Balance cooling air per zone for uniform air distribution"
+  },
+  {
+    "id": 55,
+    "name": "Clinker & cooler vent temp low",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CLINKER_TEMP",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "ESP_INLET_TEMP",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "TOTAL_COOLING_AIR_FLOW",
+              "op": ">",
+              "value": 2.2,
+              "duration_s": 300,
+              "units": "nm3/kg"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "AND",
+      "checks": [
+        {
+          "param": "COOLER_UNDER_GRATE_PRESSURE",
+          "op": ">",
+          "value": 450,
+          "duration_s": 300,
+          "units": "mmHg"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "CLINKER_TEMP",
+              "op": "<",
+              "value": 80,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "ESP_INLET_TEMP",
+                "op": "<",
+                "value": 80,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "TOTAL_COOLING_AIR_FLOW",
+              "op": ">",
+              "value": 2.2,
+              "duration_s": 300,
+              "units": "nm3/kg"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Overcooling losses",
+    "recommendation": "Reduce cooling air flow by reducing cooler fan speed"
+  },
+  {
+     "id": 56,
+    "name": "Preheater Exit temperature high_6",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_LSF",
+              "op": ">",
+              "value": 110,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_LSF",
+              "op": ">",
+              "value": 110,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]     
+    },
+    "diagnostics": "Poor meal dispersion & exchange due to high LSF fluctuation",
+    "recommendation": "Reduce feed swings by improving silo blending"
+  },
+
+  {
+     "id": 57,
+    "name": "Preheater Exit temperature high_7",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_SM",
+              "op": ">",
+              "value": 2.5,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_SM",
+              "op": ">",
+              "value": 2.5,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]     
+    },
+    "diagnostics": "Low burnability of raw meal due to high silica content",
+    "recommendation": "Improve raw mix reactivity by reducing silica modulus"
+  },
+
+  {
+    "id": 58,
+    "name": "Preheater Exit temperature high_8",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_MGO",
+              "op": ">",
+              "value": 1.2,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_MGO",
+              "op": ">",
+              "value": 1.2,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]     
+    },
+    "diagnostics": "Endothermic load shifted upward due to high MgO content in raw meal",
+    "recommendation": "Improve calciner efficiency by reducing high-Mg raw sources"
+  },
+
+  {
+    "id": 59,
+    "name": "Preheater Exit temperature high_9",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_NA2O",
+              "op": ">",
+              "value": 0.2,
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_K2O",
+              "op": ">",
+              "value": 0.6,
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_CL",
+              "op": ">",
+              "value": 0.015,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_NA2O",
+              "op": ">",
+              "value": 0.2,
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_K2O",
+              "op": ">",
+              "value": 0.6,
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_CL",
+              "op": ">",
+              "value": 0.015,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]     
+    },
+    "diagnostics": "Reduced effective heat exchange due to high alkali/ Chloride in raw meal",
+    "recommendation": "Raw mix alkali/ chloride control"
+  },
+  {
+    "id": 60,
+    "name": "Preheater Exit temperature high_10",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_LOI",
+              "op": ">",
+              "value": 38,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_LOI",
+              "op": ">",
+              "value": 38,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]     
+    },
+    "diagnostics": "Excess endothermic decomposition due to high LOI",
+    "recommendation": "Improve pre-calcination by reducing high-LOI components"
+  },
+    {
+    "id": 61,
+    "name": "Preheater Exit temperature high_11",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_RM_MOIST",
+              "op": ">",
+              "value": 1.5,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_RM_MOIST",
+              "op": ">",
+              "value": 1.5,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]     
+    },
+    "diagnostics": "Excess evaporation load due high raw meal moisture",
+    "recommendation": "Stabilize raw meal moisture, Improve raw mill drying"
+  },
+    {
+    "id": 62,
+    "name": "Preheater Exit temperature high_12",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "OR",
+          "checks": [
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_RESIDUE_212_u",
+              "op": ">",
+              "value": 6,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT2",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        },
+        {
+            "param": "CALCINER_OUTLET_TEMP_TT3",
+          "op": "<",
+          "value": 850,
+          "duration_s": 300,
+          "units": "°C"
+        }
+      ]
+    },
+    "else":{
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            },
+            {
+              "param": "PH_OUTLET_1_GAS_TEMP",
+              "op": ">",
+              "value": 300,
+              "duration_s": 300,
+              "units": "°C"
+            },
+            {
+                "param": "PH_OUTLET_2_GAS_TEMP",
+                "op": ">",
+                "value": 300,
+                "duration_s": 300,
+                "units": "°C"
+            },
+            {
+              "param": "SCL_LINE_2_RAW_MEAL_RESIDUE_212_u",
+              "op": ">",
+              "value": 6,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]     
+    },
+    "diagnostics": "Poor heat transfer efficiency due to coarser raw meal",
+    "recommendation": "Improve raw mill classification by optimizing separator speed"
+  },
+  {
+    "id": 63,
+    "name": "Calciner CO & Coal VM high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_COAL_MILL_VM",
+              "op": ">",
+              "value": 30,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+        "param": "KILN_TERTIARY_TEMP",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_COAL_MILL_VM",
+              "op": ">",
+              "value": 30,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Rapid volatile release",
+    "recommendation": "Increase TA momentum, Reduce fuel feed spike, Improve coal fineness"
+  },
+    {
+    "id": 64,
+    "name": "Calciner CO & Coal moisture high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_COAL_MILL_TOTAL_MOISTURE",
+              "op": ">",
+              "value": 12,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+        "param": "CALCINER_OUTLET_TEMP_TT2",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        },
+        {
+        "param": "CALCINER_OUTLET_TEMP_TT3",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_COAL_MILL_TOTAL_MOISTURE",
+              "op": ">",
+              "value": 12,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Ignition limitation due to high moisture of fuel",
+    "recommendation": "Improve fuel drying, Increase primary air temp"
+  },
+  {
+    "id": 65,
+    "name": "Calciner CO & Coal residue high",
+    "logic": "AND",
+    "groups": [
+      {
+        "logic": "AND",
+        "checks": [
+          {
+            "param": "KILN_I_L_ANALY_CO_CONTENT",
+            "op": ">",
+            "value": 500,
+            "duration_s": 0,
+            "units": "ppm"
+          },
+          {
+            "param": "SCL_LINE_2_COAL_MILL_FINE_COAL_RESIDUE_90U",
+            "op": ">",
+            "value": 15,
+            "duration_s": 0,
+            "units": "%"
+          },
+          {
+            "param": "KILN_MAIN_DRIVE_SPEED",
+            "op": ">",
+            "value": 4,
+            "duration_s": 300,
+            "units": "rpm"
+          }
+        ]
+      }
+    ],
+    "diagnostics": "Late combustion in kiln due to larger coal particals",
+    "recommendation": "Increase separator speed to improve coal fineness"
+  },
+  {
+    "id": 66,
+    "name": "Calciner CO & Coal Ash high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_COAL_MILL_ASH",
+              "op": ">",
+              "value": 28,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+        "param": "CALCINER_OUTLET_TEMP_TT2",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        },
+        {
+        "param": "CALCINER_OUTLET_TEMP_TT3",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "SCL_LINE_2_COAL_MILL_ASH",
+              "op": ">",
+              "value": 28,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Flame dilution and delayed combustion",
+    "recommendation": "Increase coal fineness,Increase calciner temp slightly by increasing coal (2-5% gradually),Improve TA temp,Avoid excess air increase"
+  },
+  {
+    "id": 67,
+    "name": "Calciner CO & Coal Sulfur high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "Coal Sulphur",
+              "op": ">",
+              "value": 1.5,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+        "param": "CALCINER_OUTLET_TEMP_TT2",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        },
+        {
+        "param": "CALCINER_OUTLET_TEMP_TT3",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "Coal Sulphur",
+              "op": ">",
+              "value": 1.5,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Sulphur-induced reducing zone",
+    "recommendation": "Prefer using low sulphur fuel in high ratio for fuel mix"
+  },
+    {
+    "id": 68,
+    "name": "Calciner CO & Coal CV fluctuation high",
+    "logic": "IF",
+    "if": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "Coal CV fluctuation",
+              "op": "abs_gt",
+              "value": 5,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]
+    },
+    "then": {
+      "logic": "OR",
+      "checks": [
+        {
+        "param": "CALCINER_OUTLET_TEMP_TT2",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        },
+        {
+        "param": "CALCINER_OUTLET_TEMP_TT3",
+        "op": "<",
+        "value": 900,
+        "duration_s": 300,
+        "units": "°C"
+        }
+      ]
+    },
+    "else": {
+      "logic": "AND",
+      "groups": [
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "KILN_MAIN_DRIVE_SPEED",
+              "op": ">",
+              "value": 4,
+              "duration_s": 300,
+              "units": "rpm"
+            }
+          ]
+        },
+        {
+          "logic": "AND",
+          "checks": [
+            {
+              "param": "CALC_O_L_ANALYSER_CO_CONTENT",
+              "op": ">",
+              "value": 700,
+              "duration_s": 300,
+              "units": "ppm"
+            },
+            {
+              "param": "CALC_O_L_ANALYSER_O2_CONTENT",
+              "op": "between",
+              "value": [1.5, 3],
+              "duration_s": 300,
+              "units": "%"
+            },
+            {
+              "param": "Coal CV fluctuation",
+              "op": "abs_gt",
+              "value": 5,
+              "duration_s": 300,
+              "units": "%"
+            }
+          ]
+        }
+      ]    
+    },
+    "diagnostics": "Air-fuel imbalance (poor mixing) due to large CV and firing rate fluctuation",
+    "recommendation": "Normalize fuel feed using heat input logic, Improve online CV tracking"
+  }
+]
+

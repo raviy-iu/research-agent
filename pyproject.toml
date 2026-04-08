@@ -31,4 +31,4 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["sources", "kg"]
+packages = ["sources", "kg", "kiln_knowledge_graph"]
